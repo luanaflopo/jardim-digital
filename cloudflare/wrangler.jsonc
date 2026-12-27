@@ -1,0 +1,10 @@
+{
+  "name": "jardim-digital",
+  "main": "worker.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "jardim-digital", "database_id": "1ba85875-82e5-43ad-9d95-8c27986bcecb" }],
+  "ai": { "binding": "AI" },
+  "vars": { "ORIGENS": "https://jardim-digital.onrender.com" }
+}
