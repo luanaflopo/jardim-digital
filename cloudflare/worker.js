@@ -12,14 +12,13 @@ async function sessao(env) {
     env.DB.prepare('INSERT INTO sessoes (hash, expira) VALUES (?, ?)').bind(await sha(t), Date.now() + 180 * 864e5)]);
   return { token: t };
 }
-// No máximo 10 tentativas de senha por endereço a cada 15 minutos.
+// No máximo 10 tentativas de login por endereço a cada 15 minutos.
 async function freio(env, req) {
   const j = Math.floor(Date.now() / 9e5), k = j + '|' + (req.headers.get('CF-Connecting-IP') || '');
   await env.DB.prepare('DELETE FROM tentativas WHERE janela < ?').bind(j).run();
   const r = await env.DB.prepare('INSERT INTO tentativas (chave, janela, n) VALUES (?, ?, 1) ON CONFLICT(chave) DO UPDATE SET n = n + 1 RETURNING n').bind(k, j).first();
   if (r.n > 10) erro(429, 'muitas_tentativas');
 }
-const conf = (env, k) => env.DB.prepare('SELECT valor FROM conf WHERE chave = ?').bind(k).first('valor');
 
 async function leLink(url) {
   let u; try { u = new URL(url) } catch { erro(400, 'link_invalido') }
@@ -53,21 +52,24 @@ async function ia(env, { texto, print }) {
   } catch (e) { console.log('IA', String(e?.message || e)); erro(...(/neuron|4006|3036|allocation/i.test(String(e?.message || e)) ? [429, 'cota'] : [502, 'ia'])) }
 }
 
+// Confere o crachá (ID token) do Google e aceita só a conta da dona do jardim.
+async function google(env, { credencial, nonce }) {
+  const [c, p, s] = String(credencial).split('.'), le = x => JSON.parse(Buffer.from(x, 'base64url').toString());
+  let cab, d; try { cab = le(c); d = le(p) } catch { erro(400, 'google') }
+  if (!s || cab.alg !== 'RS256' || !env.EMAIL_DONA || !env.GOOGLE_CLIENT_ID) erro(403, 'google');
+  const { keys } = await (await fetch('https://www.googleapis.com/oauth2/v3/certs')).json(), k = keys.find(x => x.kid === cab.kid);
+  if (!k) erro(403, 'google');
+  const alg = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, chave = await crypto.subtle.importKey('jwk', { kty: k.kty, n: k.n, e: k.e }, alg, false, ['verify']);
+  const valido = await crypto.subtle.verify(alg, chave, Buffer.from(s, 'base64url'), new TextEncoder().encode(c + '.' + p));
+  if (!valido || !['https://accounts.google.com', 'accounts.google.com'].includes(d.iss) || d.aud !== env.GOOGLE_CLIENT_ID || !(d.exp * 1000 > Date.now()) || String(nonce).length < 32 || d.nonce !== nonce) erro(403, 'google');
+  if (d.email_verified !== true || String(d.email).toLowerCase() !== env.EMAIL_DONA.toLowerCase()) erro(403, 'outra_conta');
+  return sessao(env);
+}
+
 async function rota(req, env) {
   const { pathname } = new URL(req.url), [a, b, c] = pathname.split('/').slice(1).map(decodeURIComponent), m = req.method;
-  const corpo = () => req.json().catch(() => erro(400, 'pedido_invalido')), chaveOk = k => /^[0-9a-f]{64}$/.test(k || '') || erro(400, 'senha_invalida');
-  if (m === 'GET' && a === 'estado') return { configurado: !!await conf(env, 'senha') };
-  if (m === 'POST' && a === 'configurar') {
-    await freio(env, req); const { codigo, chave } = await corpo(); chaveOk(chave);
-    const certo = await conf(env, 'codigo'); if (!certo || await sha(String(codigo)) !== certo) erro(403, 'codigo');
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO conf (chave, valor) VALUES ('senha', ?)").bind(await sha(chave)).run();
-    if (!r.meta.changes) erro(409, 'ja_configurado');
-    await env.DB.prepare("DELETE FROM conf WHERE chave = 'codigo'").run(); return sessao(env);
-  }
-  if (m === 'POST' && a === 'entrar') {
-    await freio(env, req); const { chave } = await corpo(); chaveOk(chave);
-    const s = await conf(env, 'senha'); if (!s || await sha(chave) !== s) erro(403, 'senha'); return sessao(env);
-  }
+  const corpo = () => req.json().catch(() => erro(400, 'pedido_invalido'));
+  if (m === 'POST' && a === 'google') { await freio(env, req); return google(env, await corpo()) }
   const h = await sha((req.headers.get('Authorization') || '').replace(/^Bearer /, ''));
   if (!await env.DB.prepare('SELECT 1 AS ok FROM sessoes WHERE hash = ? AND expira > ?').bind(h, Date.now()).first()) erro(401, 'entre');
   if (m === 'POST' && a === 'sair') { await env.DB.prepare('DELETE FROM sessoes WHERE hash = ?').bind(h).run(); return {} }

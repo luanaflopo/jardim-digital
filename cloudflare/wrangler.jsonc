@@ -6,5 +6,10 @@
   "observability": { "enabled": true },
   "d1_databases": [{ "binding": "DB", "database_name": "jardim-digital", "database_id": "1ba85875-82e5-43ad-9d95-8c27986bcecb" }],
   "ai": { "binding": "AI" },
-  "vars": { "ORIGENS": "https://jardim-digital.onrender.com" }
+  // EMAIL_DONA (a conta Google autorizada) fica só no painel do Cloudflare; keep_vars impede que o deploy a apague.
+  "keep_vars": true,
+  "vars": {
+    "ORIGENS": "https://jardim-digital.onrender.com",
+    "GOOGLE_CLIENT_ID": "303927760470-qumbaqof90tbo7brv849j6jsd4gre7l5.apps.googleusercontent.com"
+  }
 }

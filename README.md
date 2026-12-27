@@ -12,17 +12,11 @@ Nenhum dado guardado, senha ou chave fica neste repositório.
 - **Página:** edite `site/index.html` no GitHub e salve. O Render atualiza sozinho.
 - **API:** mudanças em `cloudflare/` precisam ser enviadas: `cd cloudflare && npx wrangler deploy`.
 
-## Esqueci a senha
+## Login
 
-No painel do Cloudflare, abra D1 > `jardim-digital` > Console. Escolha um código longo e aleatório, calcule o SHA-256 dele e rode:
+Só uma conta Google entra. Ela fica na variável `EMAIL_DONA` do Worker, no painel do Cloudflare, e não neste repositório.
 
-```sql
-DELETE FROM sessoes;
-DELETE FROM conf WHERE chave = 'senha';
-INSERT OR REPLACE INTO conf (chave, valor) VALUES ('codigo', '<SHA-256 do código, em minúsculas>');
-```
-
-Depois abra `https://jardim-digital.onrender.com/#codigo=<código>` e crie uma senha nova. O código só pode ter números de 0 a 9 e letras de a a f. As referências não são apagadas.
+O cliente OAuth do Google precisa ter `https://jardim-digital.onrender.com/` (com a barra no fim) em "URIs de redirecionamento autorizados".
 
 ## Limites gratuitos
 
