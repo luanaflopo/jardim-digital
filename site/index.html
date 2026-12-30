@@ -400,7 +400,7 @@ $('sair').onclick=async()=>{await api('/sair',{method:'POST'}).catch(()=>{});mos
 $('copia').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({refs,ideias},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='jardim-digital.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&carregou&&!atual&&!$('dlg').open)carrega()});
 /* login Google: vai até o Google e volta com o crachá no # do endereço */
-const GOOGLE='303927760470-qumbaqof90tbo7brv849j6jsd4gre7l5.apps.googleusercontent.com';
+const GOOGLE='380611707813-mfhtofkee8en9936i5i9gcpeum2202ol.apps.googleusercontent.com';
 $('e-g').onclick=()=>{const nonce=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
   try{localStorage.setItem('jardim-nonce',nonce)}catch{$('e-av').textContent='Seu navegador está bloqueando o armazenamento. Saia da navegação privada e tente de novo.';return}
   location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GOOGLE,redirect_uri:location.origin+'/',response_type:'id_token',scope:'openid email',nonce,prompt:'select_account'})};
