@@ -110,8 +110,8 @@ footer svg{width:150px;display:block;margin:0 auto 10px}
   <section id="ideias" hidden></section>
 </main></div>
 </div>
-<style>#entrada{max-width:440px;margin:32px auto;padding:24px;display:grid;gap:14px}#entrada label{font-weight:700;color:var(--verde)}#e-av:empty{display:none}#e-av{color:var(--accent);font-weight:700}#conta-acoes button{font:600 16px Nunito,sans-serif}</style>
-<footer><svg viewBox="0 0 150 34" aria-hidden="true"><path d="M10 17H60M90 17H140" stroke="#7d9068" stroke-width="1.5"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(56 17) rotate(215)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(56 17) rotate(145)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(42 17) rotate(215)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(42 17) rotate(145)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(94 17) rotate(-35)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(94 17) rotate(35)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(108 17) rotate(-35)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(108 17) rotate(35)"/><path d="M75 4Q75 17 88 17Q75 17 75 30Q75 17 62 17Q75 17 75 4" fill="#b08a3e"/></svg>O que te inspira também cria raízes.<div id="conta-acoes" hidden><button class="link" id="copia">Baixar cópia</button> <button class="link" id="sair">Sair</button></div></footer>
+<style>#entrada{max-width:440px;margin:32px auto;padding:24px;display:grid;gap:14px}#entrada label{font-weight:700;color:var(--verde)}#e-av:empty{display:none}#e-av{color:var(--accent);font-weight:700}#conta-acoes button{font:600 16px Nunito,sans-serif}#conta-acoes{margin-top:14px}#c-est{font:400 15px/1.45 Nunito,sans-serif;color:var(--soft)}#c-lista{display:grid;gap:8px}</style>
+<footer><svg viewBox="0 0 150 34" aria-hidden="true"><path d="M10 17H60M90 17H140" stroke="#7d9068" stroke-width="1.5"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(56 17) rotate(215)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(56 17) rotate(145)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(42 17) rotate(215)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(42 17) rotate(145)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(94 17) rotate(-35)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(94 17) rotate(35)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(108 17) rotate(-35)"/><path d="M0 0C4 -6 12 -5 15 0C10 4 4 4 0 0M2 0L12 -1" fill="#879b76" stroke="#3f5236" stroke-width="1" transform="translate(108 17) rotate(35)"/><path d="M75 4Q75 17 88 17Q75 17 75 30Q75 17 62 17Q75 17 75 4" fill="#b08a3e"/></svg>O que te inspira também cria raízes.<div id="conta-acoes" hidden><p id="c-est" role="status"></p><button class="link" id="c-salva">Ligar cópia no Drive</button> <button class="link" id="c-rest" hidden>Restaurar do Drive</button> <button class="link" id="copia">Baixar cópia</button> <button class="link" id="sair">Sair</button></div></footer>
 
 <style>
 dialog{border:1px solid var(--ouro);border-radius:22px;background:var(--papel) var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:88vh;padding:18px;overflow:auto}
@@ -139,6 +139,7 @@ dialog ul{margin:0;padding-left:18px}
 </form>
 </dialog>
 <dialog id="ren" aria-label="Renomear tema"><form id="renf"><label>Novo nome do tema<input id="r-nome" maxlength="30"></label><p>Se já existir um tema com esse nome, os dois se juntam.</p><div class="acts"><button type="button" id="r-x">Cancelar</button><button class="go">Renomear</button></div></form></dialog>
+<dialog id="resta" aria-labelledby="c-tit"><h2 id="c-tit">Restaurar do Drive</h2><p style="margin:8px 0 14px">O que está na cópia volta para o jardim. O que você plantou depois dela continua.</p><div id="c-lista"></div><div class="acts" style="margin-top:14px"><button type="button" id="c-x">Fechar</button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
 
 <script>
@@ -379,40 +380,130 @@ async function api(p,o={}){
 }
 function poeImgs(em){for(const i of em.querySelectorAll('img[data-p]:not([src])')){const id=i.dataset.p;if(blobs[id]){i.src=blobs[id];continue}api('/prints/'+encodeURIComponent(id),{blob:true}).then(b=>{blobs[id]??=URL.createObjectURL(b);if(i.dataset.p===id)i.src=blobs[id]}).catch(()=>{})}}
 const mo=new MutationObserver(()=>poeImgs($('cama')));mo.observe($('cama'),{childList:true,subtree:true});
-const lista=c=>c==='refs'?refs:ideias,troca=(c,l)=>{if(c==='refs')refs=l;else ideias=l;desenha()};
+const lista=c=>c==='refs'?refs:ideias,troca=(c,l)=>{if(c==='refs')refs=l;else ideias=l;desenha();agendaCopia()};
 const base={doc(p){const [c,id]=p.split('/'),set=async d=>{await api('/doc/'+p,{method:'PUT',body:d});troca(c,[...lista(c).filter(x=>x.id!==id),{...d,id}])};
   return {set,update:async d=>{const {id:_,...v}=lista(c).find(x=>x.id===id);await set({...v,...d})},delete:async()=>{await api('/doc/'+p,{method:'DELETE'});troca(c,lista(c).filter(x=>x.id!==id))}}}};
 const leJson=t=>{try{return JSON.parse(t)}catch{const m=t.match(/[\[{][\s\S]*[\]}]/);try{return JSON.parse(m[0])}catch{throw {code:'invalid_json'}}}};
 assets={upload:b=>api('/prints',{method:'POST',body:b}),delete:id=>api('/prints/'+encodeURIComponent(id),{method:'DELETE'})};
 sample={json:async(t,o={})=>leJson((await api('/ia',{method:'POST',body:{texto:t,print:o.print},signal:o.signal})).texto)};
-let lendo=false;
+let lendo=false,dt=null,tc=0,copiando=false,falhou=false;
 async function carrega(){if(lendo)return;lendo=true;try{const d=await api('/tudo');refs=d.refs.map(r=>({nota:'',url:'',...r}));ideias=d.ideias;carregou=true;db=base;desenha()}catch(e){if(token&&!carregou)$('mapa').innerHTML='<p class="leg">O jardim não abriu. Confira a internet e recarregue a página.</p>'}finally{lendo=false}}
-function abreJardim(){$('entrada').hidden=true;$('dentro').hidden=false;$('conta-acoes').hidden=false;carrega()}
+function abreJardim(){$('entrada').hidden=true;$('dentro').hidden=false;$('conta-acoes').hidden=false;mostraCopia();carrega().then(()=>{if(carregou)dt?copiaDrive():talvezPasse()})}
 const volta=/[#&](id_token|error)=/.test(location.hash)?new URLSearchParams(location.hash.slice(1)):null;
 if(volta)history.replaceState(null,'',location.pathname);
 function mostraEntrada(){
   token='';try{localStorage.removeItem('jardim-token')}catch{}
   db=null;carregou=false;refs=[];ideias=[];for(const k in blobs){URL.revokeObjectURL(blobs[k]);delete blobs[k]}if($('dlg').open)fecha();desenha();
   $('dentro').hidden=true;$('conta-acoes').hidden=true;$('entrada').hidden=false;
-  $('e-txt').textContent='Só a dona do jardim entra, com a conta Google dela.';
+  dt=null;clearTimeout(tc);$('e-txt').textContent='Só a dona do jardim entra, com a conta Google dela. Marque a permissão do Drive para ter cópia de segurança.';
 }
 $('sair').onclick=async()=>{await api('/sair',{method:'POST'}).catch(()=>{});mostraEntrada()};
 $('copia').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({refs,ideias},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='jardim-digital.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&carregou&&!atual&&!$('dlg').open)carrega()});
 /* login Google: vai até o Google e volta com o crachá no # do endereço */
 const GOOGLE='380611707813-79en9s2968sldslkftch1ob96hfrgcs6.apps.googleusercontent.com';
-$('e-g').onclick=()=>{const nonce=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
-  try{localStorage.setItem('jardim-nonce',nonce)}catch{$('e-av').textContent='Seu navegador está bloqueando o armazenamento. Saia da navegação privada e tente de novo.';return}
-  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GOOGLE,redirect_uri:location.origin+'/',response_type:'id_token',scope:'openid email',nonce,prompt:'select_account'})};
+const guarda=(k,v)=>{try{v==null?localStorage.removeItem('jardim-'+k):localStorage.setItem('jardim-'+k,v);return true}catch{return false}},pega=k=>{try{return localStorage.getItem('jardim-'+k)||''}catch{return''}};
+const ESCOPO='https://www.googleapis.com/auth/drive.file';
+function vaiGoogle(prompt){
+  const nonce=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(!guarda('nonce',nonce)){$('e-av').textContent='Seu navegador está bloqueando o armazenamento. Saia da navegação privada e tente de novo.';return}
+  const q={client_id:GOOGLE,redirect_uri:location.origin+'/',response_type:'id_token token',scope:'openid email '+ESCOPO,nonce,state:nonce};
+  if(prompt)q.prompt=prompt;if(pega('email'))q.login_hint=pega('email');
+  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams(q);
+}
+$('e-g').onclick=()=>vaiGoogle('select_account');
 async function voltaGoogle(h){
-  let nonce='';try{nonce=localStorage.getItem('jardim-nonce')||'';localStorage.removeItem('jardim-nonce')}catch{}
-  mostraEntrada();const av=$('e-av');
-  if(h.get('error')){av.textContent=h.get('error')==='access_denied'?'O login foi cancelado.':'O Google não concluiu o login. Tente de novo.';return}
-  $('e-g').disabled=true;$('e-txt').textContent='Abrindo o jardim…';
-  try{const r=await api('/google',{method:'POST',body:{credencial:h.get('id_token'),nonce}});token=r.token;try{localStorage.setItem('jardim-token',token)}catch{}abreJardim()}
-  catch(x){mostraEntrada();av.textContent={outra_conta:'Esta conta Google não é a dona do jardim. Escolha a outra.',muitas_tentativas:'Muitas tentativas. Espere 15 minutos.',rede:'Sem conexão. Tente de novo.'}[x?.code]||'Não consegui confirmar o login. Toque para tentar de novo.'}
+  const nonce=pega('nonce'),antes=token,av=$('e-av');guarda('nonce');
+  // state confere que a resposta é do pedido feito por esta página
+  const ruim=h.get('error')||(!nonce||h.get('state')!==nonce?'state':'');
+  if(ruim){
+    if(antes){if(ruim==='access_denied')guarda('drive');else falhou=true;abreJardim();if(ruim==='access_denied')toast('A cópia no Drive não foi ligada.');return}
+    mostraEntrada();av.textContent=ruim==='access_denied'?'O login foi cancelado.':'O Google não concluiu o login. Tente de novo.';return}
+  if(!antes)mostraEntrada();else $('dentro').hidden=false;
+  $('e-g').disabled=true;if(!antes)$('e-txt').textContent='Abrindo o jardim…';
+  try{
+    const cred=h.get('id_token'),x=await api('/google',{method:'POST',body:{credencial:cred,nonce}});
+    if(antes)await api('/sair',{method:'POST'}).catch(()=>{});
+    token=x.token;guarda('token',token);
+    try{guarda('email',JSON.parse(atob(cred.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email)}catch{}
+    if(h.get('access_token')&&(h.get('scope')||'').split(' ').includes(ESCOPO)){dt={t:h.get('access_token'),ate:Date.now()+(+h.get('expires_in')||3600)*1000-6e4};guarda('drive','1')}
+    else{guarda('drive');toast('Você entrou, mas sem a permissão do Drive. A cópia continua desligada.')}
+    abreJardim();
+  }catch(x){
+    if(antes&&token){abreJardim();toast(x?.code==='outra_conta'?'Essa conta Google não é a dona do jardim.':'Não consegui falar com o Google agora.')}
+    else{mostraEntrada();av.textContent={outra_conta:'Esta conta Google não é a dona do jardim. Escolha a outra.',muitas_tentativas:'Muitas tentativas. Espere 15 minutos.',rede:'Sem conexão. Tente de novo.'}[x?.code]||'Não consegui confirmar o login. Toque para tentar de novo.'}}
   $('e-g').disabled=false;
 }
+/* cópia no Google Drive: pasta própria, um arquivo por dia e os prints. A permissão do Google dura 1 hora;
+   depois disso, a página a renova sozinha ao abrir, no máximo uma vez por dia e só se algo mudou. */
+const PASTA='Jardim digital (backup)',QUANTAS=30,ARQ='drive/v3/files',hoje=()=>new Date().toLocaleDateString('sv');
+const ligado=()=>{if(dt&&dt.ate<Date.now())dt=null;return dt};
+const marca=async()=>{const o=l=>[...l].sort((a,b)=>a.id<b.id?-1:1).map(x=>Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:1)));const b=new TextEncoder().encode(JSON.stringify([o(refs),o(ideias)]));return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')};
+async function dr(u,o={}){
+  let r;try{r=await fetch('https://www.googleapis.com/'+u,{...o,headers:{Authorization:'Bearer '+dt?.t,...o.headers}})}catch{throw {code:'rede'}}
+  if(!r.ok){if(r.status===401)dt=null;throw {code:'drive',status:r.status}}return r}
+async function acham(props,campos='id,name,modifiedTime,appProperties'){
+  const q=Object.entries({app:'jardim-digital',...props}).map(([k,v])=>`appProperties has { key='${k}' and value='${v}' }`).join(' and ')+' and trashed = false',l=[];let pag='';
+  do{const j=await (await dr(ARQ+'?'+new URLSearchParams({q,orderBy:'name desc',pageSize:'1000',fields:`nextPageToken,files(${campos})`,...(pag?{pageToken:pag}:{})}))).json();l.push(...j.files);pag=j.nextPageToken}while(pag);return l}
+async function cria(meta,blob){
+  const lim='jardim'+crypto.randomUUID(),n='\r\n',corpo=new Blob(['--'+lim+n+'Content-Type: application/json; charset=UTF-8'+n+n+JSON.stringify({...meta,appProperties:{app:'jardim-digital',...meta.appProperties}})+n+'--'+lim+n+'Content-Type: '+blob.type+n+n,blob,n+'--'+lim+'--']);
+  return (await (await dr('upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+lim},body:corpo})).json()).id}
+async function pasta(){
+  const [p]=await acham({tipo:'pasta'});if(p)return p.id;
+  return (await (await dr(ARQ+'?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:PASTA,mimeType:'application/vnd.google-apps.folder',appProperties:{app:'jardim-digital',tipo:'pasta'}})})).json()).id}
+const arquivo=()=>new Blob([JSON.stringify({app:'jardim-digital',salvoEm:new Date().toISOString(),refs,ideias},null,1)],{type:'application/json'});
+function agendaCopia(){clearTimeout(tc);if(ligado())tc=setTimeout(copiaDrive,8000)}
+async function copiaDrive(aviso){
+  if(!carregou||!ligado()||!refs.length&&!ideias.length)return mostraCopia();
+  if(copiando){agendaCopia();return}
+  const m=await marca();let c={};try{c=JSON.parse(pega('copia')||'{}')}catch{}
+  if(c.m===m&&!aviso)return mostraCopia();
+  copiando=true;mostraCopia();
+  try{
+    const dir=await pasta(),nome='jardim-'+hoje()+'.json',L=await acham({tipo:'copia'}),ja=L.find(f=>f.name===nome);
+    if(ja)await dr('upload/drive/v3/files/'+ja.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:arquivo()});
+    else{await cria({name:nome,parents:[dir],appProperties:{tipo:'copia'}},arquivo());for(const f of L.slice(QUANTAS-1))await dr(ARQ+'/'+f.id,{method:'DELETE'}).catch(()=>{})}
+    const tem=new Set((await acham({tipo:'print'},'appProperties')).map(f=>f.appProperties.print));
+    for(const id of new Set(refs.map(r=>r.print).filter(Boolean)))if(!tem.has(id)){
+      let b;try{b=await api('/prints/'+encodeURIComponent(id),{blob:true})}catch(e){if(e.code==='nao_achei')continue;throw e}
+      await cria({name:'print-'+id+'.jpg',parents:[dir],appProperties:{tipo:'print',print:id}},b)}
+    guarda('copia',JSON.stringify({m,em:Date.now()}));falhou=false;if(aviso)toast('Cópia salva no seu Drive.');
+  }catch(e){falhou=true;if(aviso)toast('A cópia não foi para o Drive desta vez. Tente de novo em instantes.')}
+  copiando=false;mostraCopia();
+}
+function mostraCopia(){
+  let c={};try{c=JSON.parse(pega('copia')||'{}')}catch{}
+  const l=pega('drive')==='1';$('c-salva').textContent=l?'Salvar no Drive agora':'Ligar cópia no Drive';$('c-salva').disabled=copiando;$('c-rest').hidden=!l;
+  $('c-est').textContent=copiando?'Salvando no Drive…':!l?'A cópia no Google Drive está desligada.':falhou?'A última cópia não foi para o Drive. Toque em Salvar no Drive agora.':c.em?'Última cópia no Drive, por este aparelho: '+new Date(c.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'.':'Cópia no Drive ligada.';
+}
+async function talvezPasse(){
+  if(pega('drive')!=='1'||!refs.length&&!ideias.length||Date.now()-(+pega('passe')||0)<20*36e5)return;
+  let c={};try{c=JSON.parse(pega('copia')||'{}')}catch{}
+  if(c.m===await marca()||$('txt').value||novos.length||$('dlg').open||atual||document.hidden)return;
+  if(guarda('passe',Date.now()))vaiGoogle('none');
+}
+$('c-salva').onclick=()=>{if(ligado())return copiaDrive(true);if($('txt').value.trim()||novos.length)return toast('Plante ou apague o que está escrito antes de salvar no Drive.');vaiGoogle(pega('drive')==='1'?'':'consent')};
+$('c-x').onclick=()=>$('resta').close();
+$('c-rest').onclick=async()=>{
+  if(!ligado()){toast('Renove a permissão em “Salvar no Drive agora” e toque aqui de novo.');return}
+  $('c-lista').textContent='Procurando cópias…';$('resta').showModal();
+  try{const L=await acham({tipo:'copia'});$('c-lista').innerHTML=L.map(f=>`<button type="button" data-c="${esc(f.id)}">${esc(f.name.replace(/^jardim-(\d+)-(\d+)-(\d+)\.json$/,'$3/$2/$1'))}</button>`).join('')||'<p>Ainda não há cópia no Drive.</p>'}
+  catch{$('c-lista').textContent='Não consegui abrir o Drive agora.'}};
+$('c-lista').onclick=async e=>{
+  const b=e.target.closest('[data-c]');if(!b||copiando)return;for(const x of $('c-lista').children)x.disabled=true;b.textContent='Restaurando…';
+  try{
+    const j=await (await dr(ARQ+'/'+b.dataset.c+'?alt=media')).json(),ok=l=>Array.isArray(l)&&l.every(x=>x&&/^[\w-]{1,60}$/.test(x.id));
+    if(j.app!=='jardim-digital'||!ok(j.refs)||!ok(j.ideias))throw {code:'copia'};
+    if(refs.length||ideias.length)await cria({name:'jardim-antes-de-restaurar-'+Date.now()+'.json',parents:[await pasta()],appProperties:{tipo:'antes'}},arquivo());
+    for(const r of j.refs){
+      if(r.print)try{await api('/prints/'+encodeURIComponent(r.print),{blob:true})}catch(x){
+        if(x.code!=='nao_achei')throw x;
+        const [f]=await acham({tipo:'print',print:String(r.print).replace(/[^\w-]/g,'')});r.print=f?(await assets.upload(new Blob([await (await dr(ARQ+'/'+f.id+'?alt=media')).blob()],{type:'image/jpeg'}))).id:''}
+      await grava(r)}
+    for(const {id,...d} of j.ideias)await db.doc('ideias/'+id).set(d);
+    $('resta').close();toast('Cópia restaurada.');
+  }catch{$('resta').close();toast('A restauração parou no meio. Nada foi apagado; tente de novo.')}
+};
 if(volta)voltaGoogle(volta);else if(token)abreJardim();else mostraEntrada();
 }
 </script>
